@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPredict AI | Student Performance Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-badge">📊 Machine Learning Evaluation</div>
+            <h1 class="app-title">Academic Performance <span>Report</span></h1>
+            <p class="app-subtitle">
+                Comprehensive machine learning forecast and analytical evaluation based on student profile attributes.
+            </p>
+        </header>
+
+        <!-- Prediction Result Card -->
+        <main class="result-card">
+            
+            <!-- Performance Grade Badge -->
+            <span class="badge-grade {{ prediction.badge_color }}">
+                Grade {{ prediction.grade }} • {{ prediction.performance_band }}
+            </span>
+
+            <!-- Score Circle -->
+            <div class="score-circle">
+                <span class="score-number">{{ prediction.predicted_score }}</span>
+                <span class="score-total">Predicted Math Score / 100</span>
+            </div>
+
+            <!-- Profile Summary Grid -->
+            <div style="max-width: 650px; margin: 1.5rem auto; text-align: left;">
+                <div class="section-title">
+                    <span>📋 Profile Summary & Factors</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; font-size: 0.9rem;">
+                    <div style="background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <strong>Gender:</strong> {{ prediction.input_summary.gender | capitalize }}
+                    </div>
+                    <div style="background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <strong>Ethnicity:</strong> {{ prediction.input_summary.race_ethnicity | title }}
+                    </div>
+                    <div style="background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <strong>Parental Education:</strong> {{ prediction.input_summary.parental_level_of_education | title }}
+                    </div>
+                    <div style="background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <strong>Lunch Plan:</strong> {{ prediction.input_summary.lunch | title }}
+                    </div>
+                    <div style="background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <strong>Test Prep:</strong> {{ prediction.input_summary.test_preparation_course | capitalize }}
+                    </div>
+                    <div style="background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <strong>Reading / Writing:</strong> {{ prediction.input_summary.reading_score }} / {{ prediction.input_summary.writing_score }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actionable Recommendations Box -->
+            <div class="insights-box">
+                <h3>💡 Personalized Academic Insights</h3>
+                <ul>
+                    {% for insight in prediction.insights %}
+                    <li>{{ insight }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                <a href="/" class="btn-secondary">
+                    <span>← Evaluate Another Student</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Built with ❤️ using <strong>Python</strong>, <strong>Flask</strong>, and <strong>Machine Learning</strong>.</p>
+        <p>Portfolio Showcase Project | <a href="https://github.com" target="_blank">View on GitHub</a></p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+    "champion_model": "Ridge (alpha=10.0)",
+    "alpha": 10.0,
+    "metrics": {
+        "r2_score": 0.8517,
+        "mae": 4.42,
+        "rmse": 5.56
+    },
+    "all_results": [
+        {
+            "name": "OLS (alpha=0.0)",
+            "alpha": 0.0,
+            "train_metrics": {
+                "r2_score": 0.8819,
+                "mae": 4.2,
+                "rmse": 5.27
+            },
+            "test_metrics": {
+                "r2_score": 0.8509,
+                "mae": 4.44,
+                "rmse": 5.57
+            }
+        },
+        {
+            "name": "Ridge (alpha=0.01)",
+            "alpha": 0.01,
+            "train_metrics": {
+                "r2_score": 0.8819,
+                "mae": 4.2,
+                "rmse": 5.27
+            },
+            "test_metrics": {
+                "r2_score": 0.8509,
+                "mae": 4.44,
+                "rmse": 5.57
+            }
+        },
+        {
+            "name": "Ridge (alpha=0.1)",
+            "alpha": 0.1,
+            "train_metrics": {
+                "r2_score": 0.8819,
+                "mae": 4.2,
+                "rmse": 5.27
+            },
+            "test_metrics": {
+                "r2_score": 0.851,
+                "mae": 4.43,
+                "rmse": 5.57
+            }
+        },
+        {
+            "name": "Ridge (alpha=0.5)",
+            "alpha": 0.5,
+            "train_metrics": {
+                "r2_score": 0.8818,
+                "mae": 4.2,
+                "rmse": 5.27
+            },
+            "test_metrics": {
+                "r2_score": 0.851,
+                "mae": 4.43,
+                "rmse": 5.57
+            }
+        },
+        {
+            "name": "Ridge (alpha=1.0)",
+            "alpha": 1.0,
+            "train_metrics": {
+                "r2_score": 0.8818,
+                "mae": 4.2,
+                "rmse": 5.27
+            },
+            "test_metrics": {
+                "r2_score": 0.8511,
+                "mae": 4.43,
+                "rmse": 5.57
+            }
+        },
+        {
+            "name": "Ridge (alpha=5.0)",
+            "alpha": 5.0,
+            "train_metrics": {
+                "r2_score": 0.8816,
+                "mae": 4.19,
+                "rmse": 5.28
+            },
+            "test_metrics": {
+                "r2_score": 0.8516,
+                "mae": 4.43,
+                "rmse": 5.56
+            }
+        },
+        {
+            "name": "Ridge (alpha=10.0)",
+            "alpha": 10.0,
+            "train_metrics": {
+                "r2_score": 0.881,
+                "mae": 4.19,
+                "rmse": 5.29
+            },
+            "test_metrics": {
+                "r2_score": 0.8517,
+                "mae": 4.42,
+                "rmse": 5.56
+            }
+        }
+    ]
+}
